@@ -1,0 +1,413 @@
+<!-- ══════════════════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════════════════ -->
+<nav class="navbar" [class.scrolled]="navScrolled()">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo" (click)="closeMenu()">
+      <span class="logo-icon"><i class="fas fa-gem"></i></span>
+      <div class="logo-text">
+        <span class="logo-main">{{ shopName }}</span>
+        <span class="logo-sub">Est. {{ estYear }}</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" [class.open]="mobileMenuOpen()">
+      <li><a href="#home"       (click)="closeMenu()">Home</a></li>
+      <li><a href="#about"      (click)="closeMenu()">About</a></li>
+      <li><a href="#features"   (click)="closeMenu()">Why Us</a></li>
+      <li><a href="#collection" (click)="closeMenu()">Collection</a></li>
+      <li><a href="#contact"    (click)="closeMenu()">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="btn-primary nav-cta" (click)="closeMenu()">
+      <i class="fas fa-phone-alt"></i> Call Us
+    </a>
+
+    <button class="hamburger" (click)="toggleMenu()" [class.active]="mobileMenuOpen()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-ornament left"><i class="fas fa-fan"></i></div>
+  <div class="hero-ornament right"><i class="fas fa-fan fa-flip-horizontal"></i></div>
+
+  <div class="hero-content">
+    <p class="section-tag">Welcome to</p>
+    <h1 class="hero-title">{{ shopName }}</h1>
+    <p class="hero-tagline">{{ tagline }}</p>
+
+    <div class="divider-ornament"><i class="fas fa-diamond"></i></div>
+
+    <p class="hero-desc">
+      Your one-stop destination for exquisite ethnic jewellery, bridal wear, festive
+      collections, and accessories — crafted with love and tradition since {{ estYear }}.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#collection" class="btn-primary">
+        <i class="fas fa-shopping-bag"></i> Explore Collection
+      </a>
+      <a href="#contact" class="btn-outline-white">
+        <i class="fas fa-map-marker-alt"></i> Visit Us
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">{{ 2025 - estYear }}+</span>
+        <span class="stat-lbl">Years of Trust</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">5000+</span>
+        <span class="stat-lbl">Happy Customers</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">1200+</span>
+        <span class="stat-lbl">Unique Designs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-indicator">
+    <span>Scroll to explore</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ABOUT / SHOP INFO
+══════════════════════════════════════════════════════════════ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Left: Decorative Image Panel -->
+      <div class="about-visual">
+        <div class="about-img-wrap">
+          <div class="about-img-placeholder">
+            <i class="fas fa-store"></i>
+            <p>Shop Image</p>
+            <span>Add your photo here</span>
+          </div>
+          <div class="about-badge">
+            <span class="badge-num">{{ 2025 - estYear }}+</span>
+            <span class="badge-txt">Years of<br>Excellence</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Info -->
+      <div class="about-info">
+        <p class="section-tag">Our Story</p>
+        <h2 class="section-title">Celebrating Beauty &<br>Indian Craftsmanship</h2>
+        <div class="divider-ornament" style="justify-content:flex-start; margin-left:0;">
+          <i class="fas fa-diamond"></i>
+        </div>
+
+        <p class="about-text">
+          Founded in {{ estYear }}, <strong>{{ shopName }}</strong> has been a cherished destination for
+          women seeking authentic ethnic jewellery, bridal collections, and festive wear. We blend
+          timeless traditions with contemporary elegance to help you look your best on every occasion.
+        </p>
+
+        <div class="info-cards">
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-user-tie"></i></div>
+            <div>
+              <span class="info-label">Shop Owner</span>
+              <span class="info-value">{{ ownerName }}</span>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <span class="info-label">Address</span>
+              <span class="info-value">{{ address }}</span>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <span class="info-label">Contact</span>
+              <span class="info-value">{{ phone }}</span>
+              <span class="info-value secondary">{{ altPhone }}</span>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <span class="info-label">Email</span>
+              <span class="info-value">{{ email }}</span>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <span class="info-label">Store Hours</span>
+              <span class="info-value">{{ openDays }}: {{ openHours }}</span>
+              <span class="info-value secondary closed">{{ closedDays }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     FEATURES / WHY US
+══════════════════════════════════════════════════════════════ -->
+<section class="features" id="features">
+  <div class="container text-center">
+    <p class="section-tag">Why Choose Us</p>
+    <h2 class="section-title">The Shingar Difference</h2>
+    <div class="divider-ornament"><i class="fas fa-diamond"></i></div>
+    <p class="section-subtitle">
+      We don't just sell jewellery — we craft memories and celebrate every woman's unique story.
+    </p>
+
+    <div class="features-grid">
+      @for (f of features; track f.title) {
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <i class="fas {{ f.icon }}"></i>
+          </div>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     COLLECTION CATEGORIES
+══════════════════════════════════════════════════════════════ -->
+<section class="collection" id="collection">
+  <div class="container text-center">
+    <p class="section-tag">What We Offer</p>
+    <h2 class="section-title">Our Collections</h2>
+    <div class="divider-ornament"><i class="fas fa-diamond"></i></div>
+    <p class="section-subtitle">
+      Explore a wide range of categories carefully curated to celebrate every occasion in style.
+    </p>
+
+    <div class="categories-grid">
+      @for (cat of categories; track cat.label) {
+        <div class="category-card" [style.--cat-color]="cat.color" [style.--cat-bg]="cat.bg">
+          <div class="cat-icon-wrap">
+            <i class="fas {{ cat.icon }}"></i>
+          </div>
+          <h3>{{ cat.label }}</h3>
+          <span class="cat-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════════════════════ -->
+<section class="testimonials">
+  <div class="container text-center">
+    <p class="section-tag">Customer Love</p>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <div class="divider-ornament"><i class="fas fa-diamond"></i></div>
+
+    <div class="testimonials-grid">
+      @for (t of testimonials; track t.name) {
+        <div class="testimonial-card">
+          <div class="t-quote-icon"><i class="fas fa-quote-left"></i></div>
+          <p class="t-text">{{ t.quote }}</p>
+          <div class="t-stars">
+            @for (s of stars(t.stars); track $index) {
+              <i class="fas fa-star"></i>
+            }
+          </div>
+          <div class="t-author">
+            <div class="t-avatar">{{ t.name[0] }}</div>
+            <div>
+              <span class="t-name">{{ t.name }}</span>
+              <span class="t-role">{{ t.role }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CONTACT / VISIT US
+══════════════════════════════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Info side -->
+      <div class="contact-info">
+        <p class="section-tag" style="color:var(--gold-light)">Get In Touch</p>
+        <h2 class="section-title" style="color:var(--white)">Visit Our Store</h2>
+        <div class="divider-ornament" style="justify-content:flex-start; margin-left:0;">
+          <i class="fas fa-diamond"></i>
+        </div>
+        <p style="color:rgba(255,255,255,0.75); margin-bottom:2rem; line-height:1.8;">
+          We'd love to meet you! Come visit us and explore our beautiful collection in person.
+          Our friendly staff is always ready to help you find the perfect piece.
+        </p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <strong>Store Address</strong>
+              <p>{{ address }}</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <strong>Phone</strong>
+              <p><a href="tel:{{ phone }}">{{ phone }}</a></p>
+              <p><a href="tel:{{ altPhone }}">{{ altPhone }}</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <strong>Email</strong>
+              <p><a href="mailto:{{ email }}">{{ email }}</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <strong>Store Hours</strong>
+              <p>{{ openDays }}: {{ openHours }}</p>
+              <p class="closed-text">{{ closedDays }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="#" class="social-link" title="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="social-link" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a href="#" class="social-link" title="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Map placeholder / Quick contact card -->
+      <div class="contact-card-wrap">
+        <div class="quick-contact-card">
+          <h3><i class="fas fa-paper-plane"></i> Send Us a Message</h3>
+          <form class="contact-form" (submit)="$event.preventDefault()">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="e.g. Anjali Sharma" />
+            </div>
+            <div class="form-group">
+              <label>Phone / WhatsApp</label>
+              <input type="tel" placeholder="+91 XXXXX XXXXX" />
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea rows="4" placeholder="Ask about a product, bridal consultation, or visit timing…"></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+
+          <div class="or-divider"><span>or reach us directly</span></div>
+
+          <a href="tel:{{ phone }}" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <i class="fas fa-gem"></i>
+          <span>{{ shopName }}</span>
+        </div>
+        <p>Your trusted destination for authentic ethnic jewellery, bridal collections, and festive wear — since {{ estYear }}.</p>
+        <div class="social-links" style="margin-top:1.2rem;">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="#collection"><i class="fas fa-chevron-right"></i> Our Collection</a></li>
+          <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#collection"><i class="fas fa-chevron-right"></i> Jewellery</a></li>
+          <li><a href="#collection"><i class="fas fa-chevron-right"></i> Ethnic Wear</a></li>
+          <li><a href="#collection"><i class="fas fa-chevron-right"></i> Bridal Collection</a></li>
+          <li><a href="#collection"><i class="fas fa-chevron-right"></i> Accessories</a></li>
+          <li><a href="#collection"><i class="fas fa-chevron-right"></i> Gift Sets</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <div class="footer-contact">
+          <p><i class="fas fa-map-marker-alt"></i> {{ address }}</p>
+          <p><i class="fas fa-phone-alt"></i> <a href="tel:{{ phone }}">{{ phone }}</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:{{ email }}">{{ email }}</a></p>
+          <p><i class="fas fa-clock"></i> {{ openDays }}</p>
+          <p style="padding-left:1.4rem;">{{ openHours }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; {{ 2025 }} {{ shopName }}. All rights reserved.</p>
+      <p>Crafted with <i class="fas fa-heart" style="color:var(--rose)"></i> for our valued customers</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<a href="#home" class="back-to-top" [class.visible]="navScrolled()">
+  <i class="fas fa-chevron-up"></i>
+</a>
